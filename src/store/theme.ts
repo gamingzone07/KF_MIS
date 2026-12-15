@@ -11,12 +11,14 @@ export const THEMES: { id: ThemeId; label: string; hint: string }[] = [
 ];
 
 const KEY = 'kf_theme';
+/** Used until someone picks a theme (index.html applies the same default before first paint). */
+export const DEFAULT_THEME: ThemeId = 'dark';
 const listeners = new Set<() => void>();
 
 export const theme = {
   get(): ThemeId {
     const t = storage.get(KEY);
-    return THEMES.some((x) => x.id === t) ? (t as ThemeId) : 'karunodaya';
+    return THEMES.some((x) => x.id === t) ? (t as ThemeId) : DEFAULT_THEME;
   },
   set(t: ThemeId) {
     storage.set(KEY, t);

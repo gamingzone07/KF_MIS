@@ -59,7 +59,7 @@ const columns: Column<Reflection>[] = [
 const exportColumns: ExportColumn<Reflection>[] = [
   { label: 'ID', value: (r) => r.id }, { label: 'Date', value: (r) => r.date }, { label: 'Program', value: (r) => db.program(r.program)?.name }, { label: 'School / Centre', value: (r) => db.locationName(r.location) },
   { label: 'Facilitator', value: (r) => r.facilitator }, { label: 'Agenda', value: (r) => r.agenda }, { label: 'Activity Conducted', value: (r) => r.activity },
-  { label: 'Head Teacher Present', value: (r) => r.hmPresent }, { label: 'Class Teacher Present', value: (r) => r.nodalPresent }, { label: 'Students Present', value: (r) => r.students },
+  { label: 'Group Leader / Head Teacher Present', value: (r) => r.hmPresent }, { label: 'Coordinator / Class Teacher Present', value: (r) => r.nodalPresent }, { label: 'Students Present', value: (r) => r.students },
   { label: 'Classes Covered', value: (r) => r.grades }, { label: 'Condition', value: (r) => r.condition }, { label: 'Materials Organised', value: (r) => r.booksArranged },
   { label: 'Resources in Use', value: (r) => r.lendingActive }, { label: 'What Happened', value: (r) => r.happened }, { label: 'Feedback', value: (r) => r.quote }, { label: 'Follow-up', value: (r) => r.followUp },
 ];
@@ -71,9 +71,9 @@ function ReflectionDetail({ r }: { r: Reflection }) {
     <>
       <div style={{ marginBottom: 14 }}><ProgramChip id={r.program} /> <Badge status={r.condition} /> {r.followUp === 'Yes' && <span className="badge warn">Follow-up needed</span>}</div>
       <dl className="dl">
-        <dt>Date</dt><dd>{fmtDate(r.date)}</dd><dt>School / Centre</dt><dd>{db.locationName(r.location)}</dd><dt>Facilitator</dt><dd>{r.facilitator}</dd>
-        <dt>Agenda</dt><dd>{r.agenda}</dd><dt>Activity</dt><dd>{r.activity}</dd><dt>Students present</dt><dd>{r.students} · {r.grades || ''}</dd>
-        <dt>Head teacher present</dt><dd>{r.hmPresent}</dd><dt>Class teacher present</dt><dd>{r.nodalPresent}</dd>
+        <dt>Date</dt><dd>{fmtDate(r.date)}</dd><dt>{r.program === 'AGP' ? 'Village / Centre' : 'School / Centre'}</dt><dd>{db.locationName(r.location)}</dd><dt>Facilitator</dt><dd>{r.facilitator}</dd>
+        <dt>Agenda</dt><dd>{r.agenda}</dd><dt>Activity</dt><dd>{r.activity}</dd><dt>{r.program === 'AGP' ? 'Girls present' : 'Students present'}</dt><dd>{r.students} · {r.grades || ''}</dd>
+        <dt>{r.program === 'AGP' ? 'Group leader present' : 'Head teacher present'}</dt><dd>{r.hmPresent}</dd><dt>{r.program === 'AGP' ? 'Coordinator present' : 'Class teacher present'}</dt><dd>{r.nodalPresent}</dd>
         <dt>Materials organised</dt><dd>{r.booksArranged || '—'}</dd><dt>Resources in use</dt><dd>{r.lendingActive || '—'}</dd>
       </dl>
       <div className="detail-section"><h3>What happened</h3><p>{r.happened}</p></div>
@@ -118,7 +118,7 @@ function Voices({ rows }: { rows: Reflection[] }) {
   const list = rows.filter((r) => r.quote).slice(0, 6);
   return (
     <>
-      <div className="card-head"><div><h2>Voices from the field</h2><div className="sub">Latest feedback from teachers and community leaders</div></div></div>
+      <div className="card-head"><div><h2>Voices from the field</h2><div className="sub">Latest feedback from parents, community leaders and teachers</div></div></div>
       <div className="card-body">
         <div className="voices">
           {list.length ? list.map((r) => (
@@ -154,7 +154,7 @@ export default function ReflectionsPage() {
       return [
         { label: 'Sessions logged', value: num(rows.length), meta: `${uniq(rows.map((r) => r.location)).length} locations visited`, icon: 'reflections' },
         { label: 'Avg. attendance', value: num(avg), meta: `${num(sum(rows, (r) => r.students))} student-sessions`, icon: 'users' },
-        { label: 'Head teacher present', value: pct(rows.filter((r) => r.hmPresent === 'Yes').length, rows.length), meta: 'of sessions', icon: 'user' },
+        { label: rows.length && rows.every((r) => r.program === 'AGP') ? 'Group leader present' : 'Head teacher present', value: pct(rows.filter((r) => r.hmPresent === 'Yes').length, rows.length), meta: 'of sessions', icon: 'user' },
         { label: 'Good or better', value: pct(rows.filter((r) => r.condition === 'Good' || r.condition === 'Excellent').length, rows.length), meta: `${rows.filter((r) => r.followUp === 'Yes').length} flagged for follow-up`, icon: 'checkCircle' },
       ];
     },
@@ -168,7 +168,7 @@ export default function ReflectionsPage() {
   const rows = crud.table.filtered;
   return (
     <>
-      <PageHead title="Session Reflections" sub="Qualitative log of every school / centre visit — attendance, facility condition and feedback from teachers or community leaders." actions={<CrudActions crud={crud} />} />
+      <PageHead title="Session Reflections" sub="Qualitative log of every centre / school visit — attendance, centre condition and feedback from the community." actions={<CrudActions crud={crud} />} />
       <CrudStats crud={crud} />
       <div className="grid grid-12" style={{ marginBottom: 16 }}>
         <div className="card span-7"><ConditionMatrix rows={rows} /></div>

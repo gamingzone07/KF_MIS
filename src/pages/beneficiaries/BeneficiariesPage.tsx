@@ -87,13 +87,25 @@ function BeneficiaryDetail({ r }: { r: Beneficiary }) {
           <dt>Aadhaar</dt><dd>{r.aadhaarLast4 ? `XXXX-XXXX-${r.aadhaarLast4}` : '—'}</dd>
         </dl>
       </div>
-      <div className="detail-section">
-        <h3>School / Centre</h3>
-        <dl className="dl">
-          <dt>Name</dt><dd>{loc?.name || '—'}</dd><dt>Type</dt><dd>{loc?.type || '—'}</dd><dt>Block</dt><dd>{loc?.block || '—'}, {loc?.district || ''}</dd>
-          <dt>Head / Coordinator</dt><dd>{loc?.head || '—'}</dd><dt>Peers here</dt><dd>{sameLoc} other beneficiaries</dd>
-        </dl>
-      </div>
+      {r.program === AGP ? (
+        <div className="detail-section">
+          <h3>Centre</h3>
+          <dl className="dl">
+            <dt>Centre</dt><dd>{loc ? `${loc.name}${loc.code ? ` (${loc.code})` : ''}` : '—'}</dd>
+            <dt>Community facilitator</dt><dd>{loc?.facilitator || loc?.head || '—'}</dd>
+            <dt>Peer leaders</dt><dd>{loc?.peerLeaders?.join(', ') || '—'}</dd>
+            <dt>Other girls at this centre</dt><dd>{sameLoc}</dd>
+          </dl>
+        </div>
+      ) : (
+        <div className="detail-section">
+          <h3>School / Centre</h3>
+          <dl className="dl">
+            <dt>Name</dt><dd>{loc?.name || '—'}</dd><dt>Type</dt><dd>{loc?.type || '—'}</dd><dt>Block</dt><dd>{loc?.block || '—'}, {loc?.district || ''}</dd>
+            <dt>Head / Coordinator</dt><dd>{loc?.head || '—'}</dd><dt>Other students here</dt><dd>{sameLoc}</dd>
+          </dl>
+        </div>
+      )}
       <div className="detail-section">
         <h3>Family</h3>
         <dl className="dl">

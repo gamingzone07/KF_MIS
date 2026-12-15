@@ -8,8 +8,8 @@ import { buildSeed } from '@/data/seed';
 import type { AuditEntry, Collection, DB, Program, RecordOf, School } from '@/types/models';
 import { storage } from '@/lib/util';
 
-const DB_KEY = 'kf_crm_db_v12';
-['kf_crm_db_v1', 'kf_crm_db_v2', 'kf_crm_db_v3', 'kf_crm_db_v4', 'kf_crm_db_v5', 'kf_crm_db_v6', 'kf_crm_db_v7', 'kf_crm_db_v8', 'kf_crm_db_v9', 'kf_crm_db_v10', 'kf_crm_db_v11'].forEach((k) => storage.remove(k)); // drop older datasets
+const DB_KEY = 'kf_crm_db_v13';
+['kf_crm_db_v1', 'kf_crm_db_v2', 'kf_crm_db_v3', 'kf_crm_db_v4', 'kf_crm_db_v5', 'kf_crm_db_v6', 'kf_crm_db_v7', 'kf_crm_db_v8', 'kf_crm_db_v9', 'kf_crm_db_v10', 'kf_crm_db_v11', 'kf_crm_db_v12'].forEach((k) => storage.remove(k)); // drop older datasets
 
 type Listener = () => void;
 

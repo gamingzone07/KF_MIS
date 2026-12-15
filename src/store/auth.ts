@@ -15,15 +15,25 @@ let sessionVersion = 0;
 const listeners = new Set<() => void>();
 const emit = () => { sessionVersion++; listeners.forEach((l) => l()); };
 
+/** Why this account can't sign in right now, or null if it can. Accounts limited to programs that are
+    switched off (ACTIVE_PROGRAMS in config/programs.ts) are blocked; an empty program list = all programs. */
+export function signInBlock(u: User): string | null {
+  if (u.status !== 'Active') return 'This account is inactive. Contact your administrator.';
+  if (u.programs?.length && !u.programs.some(isActiveProgram)) return 'Sign-in is open only for Adolescent Girls Program (AGP) accounts for now.';
+  return null;
+}
+
 export const auth = {
   user(): User | null {
     const id = storage.get(SESSION_KEY, true) || storage.get(SESSION_KEY);
-    return id ? db.get('users', id) ?? null : null;
+    const u = id ? db.get('users', id) ?? null : null;
+    return u && !signInBlock(u) ? u : null; // a saved session of a blocked account is signed out
   },
   login(email: string, password: string, remember: boolean): { ok: true; user: User } | { ok: false; error: string } {
     const u = db.all('users').find((x) => x.email.toLowerCase() === String(email).trim().toLowerCase());
     if (!u || u.password !== password) return { ok: false, error: 'Invalid email or password.' };
-    if (u.status !== 'Active') return { ok: false, error: 'This account is inactive. Contact your administrator.' };
+    const blocked = signInBlock(u);
+    if (blocked) return { ok: false, error: blocked };
     storage.set(SESSION_KEY, u.id, true);
     if (remember) storage.set(SESSION_KEY, u.id);
     u.lastLogin = new Date().toISOString();

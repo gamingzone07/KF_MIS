@@ -19,6 +19,9 @@ sample values until real monthly entries are added in *Field Activities*.
 Records, centres, activities, reflections, grants, dashboards, reports and filters of the other programs
 are hidden for every user (the data stays in the database). Add `'LLP'`, `'SMB'` or `'DIG'` to bring one back.
 
+**Sign-in** follows the same list: accounts limited to switched-off programs (arjun@, olivia@, ethan@, kabir@ in the
+demo) can't sign in and are greyed out in the account picker (`signInBlock` in `src/store/auth.ts`).
+
 `HIDDEN_MODULES` in the same file switches whole modules off — currently `'donors'` (the **Fundraising**
 section: Donors & Grants). It disappears from the sidebar, search, notifications, dashboards and reports
 for every role, and `/donors` shows "Access restricted". Remove the key to bring it back.
@@ -70,6 +73,9 @@ for every role, and `/donors` shows "Access restricted". Remove the key to bring
   facilitator (plus the girls behind the enrolment and pass-out numbers), a village's girls, classes,
   KPIs and entries, a facilitator's villages and entries, or a month's village entries. Each panel can
   apply its village / month / facilitator as a dashboard filter.
+- **Centres** (*Schools & Centres*): AGP centres have their own form — centre code (2 letters, unique, locked
+  once saved; it starts every roll code), panchayat, block, district, community facilitator, CF contact and peer
+  leaders. The list shows live enrolled / registered counts; library and computer-lab fields are hidden for AGP.
 - **Monthly entry:** *Field Activities → Add* with program Adolescent Girls Program — one entry per village per
   month with the 12 KPI numbers (a second entry for the same village and month is blocked).
 
@@ -107,10 +113,10 @@ Pick one from the palette icon in the top bar, the sign-in page, or *Settings �
 
 | Theme | Look |
 |---|---|
-| **Karunodaya** (default) | Marigold, cream and charcoal with Montserrat/Lato — matches karunodaya.in |
+| **Karunodaya** | Marigold, cream and charcoal with Montserrat/Lato — matches karunodaya.in |
 | **Light** | Clean teal on white |
 | **Karunodaya Dark** | Website marigold on warm charcoal |
-| **Dark** | Teal accents on dark grey |
+| **Dark** (default) | Teal accents on dark grey |
 
 ## Demo logins (password `demo123`, click one on the sign-in page)
 

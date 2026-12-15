@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,7 +9,9 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=Montserrat:wght@500;600;700;800&display=swap">
   <script>
     // apply the saved theme before first paint (avoids a flash of the default theme)
-    try { var t = localStorage.getItem('kf_theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+    var t = 'dark'; // default theme — keep in sync with DEFAULT_THEME in src/store/theme.ts
+    try { t = localStorage.getItem('kf_theme') || t; } catch (e) {}
+    document.documentElement.setAttribute('data-theme', t);
   </script>
 </head>
 <body>

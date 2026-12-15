@@ -2,7 +2,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { db } from '@/store/db';
-import { auth, useAuth } from '@/store/auth';
+import { auth, signInBlock, useAuth } from '@/store/auth';
 import { THEMES, theme, useTheme } from '@/store/theme';
 import { moneyShort, num } from '@/lib/util';
 import { href } from '@/config/nav';
@@ -142,7 +142,8 @@ function AccountPicker({ onClose, onPick }: { onClose: () => void; onPick: (u: U
         <div className="acct-search"><Icon name="search" /><input className="input" type="search" placeholder="Search by name, role or program…" aria-label="Search accounts" value={q} onChange={(e) => setQ(e.target.value)} /></div>
         <div className="acct-list" role="radiogroup" aria-label="Demo accounts">
           {d.users.map((u) => {
-            const off = u.status !== 'Active';
+            const block = signInBlock(u);
+            const off = !!block;
             const hay = `${u.name} ${u.email} ${roleOf(u)} ${scopeOf(u)}`.toLowerCase();
             return (
               <label key={u.id} className={`acct ${off ? 'off' : ''} ${chosen?.id === u.id ? 'on' : ''} ${query && !hay.includes(query) ? 'hidden' : ''}`}
@@ -152,7 +153,7 @@ function AccountPicker({ onClose, onPick }: { onClose: () => void; onPick: (u: U
                 <span className="acct-main"><strong>{u.name}</strong><small>{u.email}</small></span>
                 <span className="acct-meta">
                   <span className={`badge ${off ? 'plain' : 'brand'}`}>{roleOf(u)}</span>
-                  <small>{off ? 'Inactive — cannot sign in' : scopeOf(u)}</small>
+                  <small>{u.status !== 'Active' ? 'Inactive — cannot sign in' : off ? 'Program not active — cannot sign in' : scopeOf(u)}</small>
                 </span>
               </label>
             );

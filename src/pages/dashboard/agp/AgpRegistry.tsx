@@ -54,14 +54,13 @@ function N({ girls, title, sub, className = '' }: { girls: Beneficiary[]; title:
 export function AgpRegistry() {
   useDb();
   useAuth();
-  const [src, setSrc] = useState<'' | 'real' | 'sample'>('');
   const everyone = agpGirls();
-  const all = everyone.filter((b) => (src === 'real' ? !b.sample : src === 'sample' ? !!b.sample : true));
+  const all = everyone;
   const centres = auth.scoped('schools').filter((s) => s.program === 'AGP');
   const [village, setVillage] = useState('');
   const [klass, setKlass] = useState('');
   const [status, setStatus] = useState('');
-  const reset = () => { setVillage(''); setKlass(''); setStatus(''); setSrc(''); };
+  const reset = () => { setVillage(''); setKlass(''); setStatus(''); };
 
   const classes = uniq(all.map(classOf)).sort(classOrder);
   const villageName = (id: string) => (id ? db.locationName(id) : 'No centre');
@@ -69,7 +68,7 @@ export function AgpRegistry() {
   const byClass = (b: Beneficiary) => !klass || classOf(b) === klass;
   const byStatus = (b: Beneficiary) => !status || b.status === status;
   const girls = all.filter((b) => byVillage(b) && byClass(b) && byStatus(b));
-  const scopeText = [...(src ? [src === 'real' ? 'Real records' : 'Sample records'] : []), village ? (village === 'none' ? 'No centre' : db.locationName(village)) : 'All villages', klass || 'all classes', status || 'all statuses'].join(' · ');
+  const scopeText = [village ? (village === 'none' ? 'No centre' : db.locationName(village)) : 'All villages', klass || 'all classes', status || 'all statuses'].join(' · ');
 
   /* ---- status tiles (status filter ignored so the split stays meaningful) ---- */
   const base = all.filter((b) => byVillage(b) && byClass(b));
@@ -176,7 +175,7 @@ export function AgpRegistry() {
   };
 
   const rate = (n: number, d: number, warn = 30) => <span className={`rate ${d && (100 * n) / d >= warn ? 'high' : ''}`}>{pct(n, d)}</span>;
-  const dirty = !!(village || klass || status || src);
+  const dirty = !!(village || klass || status);
   const visibleStatuses = STATUSES.filter((s) => forClasses.some((b) => b.status === s.id));
   const placeText = village ? villageName(village === 'none' ? '' : village) : 'All villages';
 
@@ -201,13 +200,6 @@ export function AgpRegistry() {
           <select className="select" value={status} onChange={(e) => setStatus(e.target.value)}>
             <option value="">All statuses</option>
             {STATUSES.filter((s) => all.some((b) => b.status === s.id)).map((s) => <option key={s.id} value={s.id}>{s.id}</option>)}
-          </select>
-        </label>
-        <label className="agp-field"><span>Records</span>
-          <select className="select" value={src} onChange={(e) => setSrc(e.target.value as '' | 'real' | 'sample')}>
-            <option value="">Real + sample</option>
-            <option value="real">Real records only</option>
-            <option value="sample">Sample records only</option>
           </select>
         </label>
         <span className="grow" />

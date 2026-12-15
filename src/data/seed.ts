@@ -321,6 +321,7 @@ function generate() {
   /* ---------- session reflections ---------- */
   const happened = ['Group discussion on goal-setting; most participants shared ideas.', 'Quiz round held; two teams tied for first place.', 'Assessment conducted for newly registered participants.', 'Volunteers led the session independently.', 'Parents attended and asked about next steps.', 'Hands-on practice with worksheets and games.', 'Short role play on everyday problem-solving.', 'Art corner set up; children displayed their work.', 'Online safety demo followed by Q&A.', 'Reviewed last month\'s action points with the group.'];
   const quotes = ['Coordinator appreciated the progress and requested more sessions.', 'Head teacher asked for extra materials next term.', 'Supportive; would like weekly updates.', 'Teacher offered to co-facilitate on Fridays.', 'Local leader offered space for community events.', 'Head teacher welcomed a partner visit next month.', 'Staff report better attendance since the sessions began.', ''];
+  const agpQuotes = ['Ward member appreciated the sessions and offered the panchayat bhawan for meetings.', 'Parents asked for more sessions before the board exams.', 'Anganwadi worker will help trace girls who stopped coming.', 'Mothers want a session on health and hygiene next month.', 'Mukhiya promised help with scheme applications.', 'Group leader says girls now speak up more in meetings.', 'Parents agreed to let girls attend the exposure visit.', 'Community wants the centre to stay open on Sundays.'];
   const reflections = [];
   let rc = 1;
   programs.forEach((p) => {
@@ -335,7 +336,7 @@ function generate() {
         hmPresent: weighted([['Yes', 3], ['No', 1]]), nodalPresent: weighted([['Yes', 2], ['No', 1]]),
         students: int(10, 38), grades: pick(p.id === 'AGP' ? ['Class 7', 'Class 8', 'Class 9', 'Class 10'] : ['Class 3', 'Class 4', 'Class 5', 'Class 3–5', 'Class 6–8']),
         condition: weighted([['Poor', 1], ['Fair', 2], ['Good', 4], ['Excellent', 2]]), booksArranged: weighted([['Yes', 3], ['Partial', 2], ['No', 1]]),
-        lendingActive: weighted([['Yes', 1], ['No', 1]]), happened: pick(happened), quote: pick(quotes),
+        lendingActive: weighted([['Yes', 1], ['No', 1]]), happened: pick(happened), quote: pick(p.id === 'AGP' ? agpQuotes : quotes),
         followUp: R() < 0.22 ? 'Yes' : 'No',
       });
     }
