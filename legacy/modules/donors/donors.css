@@ -1,0 +1,13 @@
+/* Donors & Grants */
+.tab-actions { display: inline-flex; gap: 8px; flex-wrap: wrap; }
+.due-list { list-style: none; margin: 0; padding: 0; }
+.due-list li { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); align-items: center; }
+.due-list li:last-child { border-bottom: 0; }
+.due-date { flex: none; width: 46px; text-align: center; border: 1px solid var(--border); border-radius: 8px; padding: 4px 0; background: var(--surface-2); }
+.due-date b { display: block; font-size: 16px; line-height: 1.1; }
+.due-date span { font-size: 10.5px; text-transform: uppercase; color: var(--ink-3); font-weight: 600; }
+.due-list .t { min-width: 0; font-size: 13px; }
+.due-list .t strong { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.due-list .t small { color: var(--ink-3); }
+.money { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.donor-type { font-size: 12px; color: var(--ink-3); }

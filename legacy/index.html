@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · Karunodaya CRM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=Montserrat:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="assets/css/common.css?v=12">
+  <link rel="stylesheet" href="assets/css/login.css?v=12">
+</head>
+<body class="login-page">
+  <div class="login-wrap">
+    <section class="login-hero">
+      <div class="hero-kite" id="hero-kite" aria-hidden="true"></div>
+      <div class="hero-top">
+        <div class="brand-mark hero-mark" id="hero-logo"></div>
+        <div><strong>Karunodaya Foundation</strong><span>NGO CRM · Management Information System</span></div>
+      </div>
+      <div class="hero-copy">
+        <p class="hero-tag">Quality education · Adolescent empowerment</p>
+        <h1>One place for every program, beneficiary, school and donor.</h1>
+        <p>Field teams log activities and reflections, managers track progress on live dashboards, and finance manages grants — each seeing only what their role allows.</p>
+      </div>
+      <div class="hero-stats" id="hero-stats"></div>
+      <div class="hero-programs" id="hero-programs"></div>
+    </section>
+
+    <section class="login-panel">
+      <div class="login-card">
+        <h2>Sign in</h2>
+        <p class="secondary">Use your organisation email and password.</p>
+        <p class="mock-note">This is a mockup filled with <strong>temporary sample data</strong> — every person, place and number is fictional.</p>
+        <form id="login-form" class="login-form" novalidate>
+          <div class="field">
+            <label for="email">Email</label>
+            <input class="input" id="email" type="email" autocomplete="username" placeholder="name@karunodaya.in" required>
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input class="input" id="password" type="password" autocomplete="current-password" placeholder="••••••••" required>
+          </div>
+          <div class="login-row">
+            <label class="check"><input type="checkbox" id="remember"> Keep me signed in</label>
+            <a href="#" id="forgot">Forgot password?</a>
+          </div>
+          <div class="login-error" id="login-error" role="alert"></div>
+          <button class="btn btn-primary login-btn" type="submit">Sign in</button>
+        </form>
+
+        <div class="login-or"><span>or</span></div>
+        <button class="btn choose-btn" id="choose-account" type="button">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Choose a demo account</button>
+        <p class="choose-hint muted">Try the CRM as an admin, manager, finance lead or field facilitator — each sees only what their role allows.</p>
+
+        <div class="login-foot">
+          <span class="muted theme-label">Theme</span>
+          <div class="seg" id="theme-seg" role="radiogroup" aria-label="Theme"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="assets/js/seed.js?v=12"></script>
+  <script src="assets/js/core.js?v=12"></script>
+  <script src="assets/js/ui.js?v=12"></script>
+  <script src="assets/js/login.js?v=12"></script>
+</body>
+</html>

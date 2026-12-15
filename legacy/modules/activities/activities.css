@@ -1,0 +1,13 @@
+/* Field activities — workflow pipeline + indicator grid */
+.workflow { display: flex; align-items: stretch; margin-bottom: 16px; overflow-x: auto; }
+.wf-step { flex: 1; min-width: 150px; display: flex; align-items: center; gap: 12px; padding: 14px 18px; border: 0; background: none; text-align: left; cursor: pointer; border-right: 1px solid var(--border); }
+.wf-step:last-child { border-right: 0; }
+.wf-step:hover { background: var(--surface-2); }
+.wf-step.on { background: var(--brand-soft); }
+.wf-step .n { font-size: 22px; font-weight: 700; letter-spacing: -.02em; min-width: 36px; }
+.wf-step strong { display: block; font-size: 13px; }
+.wf-step span { font-size: 12px; color: var(--ink-3); }
+.ind-table td:last-child, .ind-table th:last-child { text-align: right; }
+.ind-total { font-weight: 700; }
+.ind-summary { display: flex; flex-wrap: wrap; gap: 4px; max-width: 360px; }
+.ind-summary .chip b { color: var(--ink); font-variant-numeric: tabular-nums; }

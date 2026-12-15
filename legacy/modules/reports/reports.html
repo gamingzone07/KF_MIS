@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reports · Karunodaya CRM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=Montserrat:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="../../assets/css/common.css?v=12">
+  <link rel="stylesheet" href="reports.css?v=12">
+</head>
+<body>
+  <main class="content">
+    <div class="page-head">
+      <div>
+        <h1>Reports</h1>
+        <p class="sub">Ready-made MIS reports — pick one, set filters, preview, then download as Excel or PDF.</p>
+      </div>
+    </div>
+    <div class="reports-layout">
+      <aside class="report-list" id="report-list" aria-label="Report templates"></aside>
+      <section class="report-main">
+        <div class="card report-filters" id="report-filters"></div>
+        <div id="report-chart"></div>
+        <div class="card" id="report-preview"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="../../assets/js/seed.js?v=12"></script>
+  <script src="../../assets/js/core.js?v=12"></script>
+  <script src="../../assets/js/ui.js?v=12"></script>
+  <script src="../../assets/js/export.js?v=12"></script>
+  <script src="../../assets/js/layout.js?v=12"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="../../assets/js/charts.js?v=12"></script>
+  <script src="reports.js?v=12"></script>
+</body>
+</html>

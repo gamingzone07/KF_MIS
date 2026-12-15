@@ -1,0 +1,9 @@
+/* Audit log */
+.act { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 12.5px; }
+.act .icon { width: 15px; height: 15px; }
+.act.created { color: var(--good); }
+.act.updated, .act.verified, .act.permissions { color: var(--info); }
+.act.deleted { color: var(--bad); }
+.act.exported, .act.imported { color: var(--accent); }
+.act.login, .act.logout { color: var(--ink-3); }
+.when small { display: block; color: var(--ink-3); font-size: 12px; }

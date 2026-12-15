@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Donors &amp; Grants · Karunodaya CRM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=Montserrat:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="../../assets/css/common.css?v=12">
+  <link rel="stylesheet" href="donors.css?v=12">
+</head>
+<body>
+  <main class="content">
+    <div class="page-head">
+      <div>
+        <h1>Donors &amp; Grants</h1>
+        <p class="sub">Funders, sanctioned grants, receipts, utilisation and donor reporting deadlines.</p>
+      </div>
+      <div class="page-actions"><span id="donor-actions" class="tab-actions"></span><span id="grant-actions" class="tab-actions hidden"></span></div>
+    </div>
+    <div class="kpis" id="fund-kpis"></div>
+    <div class="grid grid-12" style="margin-bottom:18px">
+      <div class="span-8" id="util-chart"></div>
+      <div class="card span-4" id="due"></div>
+    </div>
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="donors" role="tab">Donors <span class="count" id="c-donors"></span></button>
+      <button class="tab" data-tab="grants" role="tab">Grants <span class="count" id="c-grants"></span></button>
+    </div>
+    <section data-panel="donors"><div class="card" id="donor-table"></div></section>
+    <section data-panel="grants" class="hidden"><div class="card" id="grant-table"></div></section>
+  </main>
+
+  <script src="../../assets/js/seed.js?v=12"></script>
+  <script src="../../assets/js/core.js?v=12"></script>
+  <script src="../../assets/js/ui.js?v=12"></script>
+  <script src="../../assets/js/export.js?v=12"></script>
+  <script src="../../assets/js/layout.js?v=12"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="../../assets/js/charts.js?v=12"></script>
+  <script src="donors.js?v=12"></script>
+</body>
+</html>

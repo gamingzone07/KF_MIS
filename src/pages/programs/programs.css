@@ -1,0 +1,26 @@
+/* Programs — card grid & indicator editor */
+.program-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; }
+.program-card { display: flex; flex-direction: column; overflow: hidden; }
+.program-card .band { height: 4px; }
+.program-card .pc-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 16px 18px 0; }
+.program-card .code { font-size: 11px; font-weight: 700; letter-spacing: .06em; color: var(--ink-3); }
+.program-card h2 { font-size: 17px; margin-top: 2px; }
+.program-card .full { color: var(--ink-2); font-size: 13px; }
+.program-card .desc { padding: 10px 18px 0; color: var(--ink-2); font-size: 13px; }
+.program-card .pc-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 16px 18px; }
+.program-card .pc-stats div { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; }
+.program-card .pc-stats b { display: block; font-size: 17px; letter-spacing: -.01em; }
+.program-card .pc-stats span { font-size: 11.5px; color: var(--ink-3); }
+.program-card .pc-meta { display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 0 18px 14px; font-size: 12.5px; color: var(--ink-2); }
+.program-card .pc-meta span { display: inline-flex; align-items: center; gap: 6px; }
+.program-card .pc-meta .icon { width: 14px; height: 14px; color: var(--ink-3); }
+.program-card .pc-foot { margin-top: auto; display: flex; gap: 6px; padding: 12px 18px; border-top: 1px solid var(--border); background: var(--surface-2); }
+.program-card .pc-foot .spacer { flex: 1; }
+
+.ind-editor { grid-column: 1 / -1; }
+.ind-editor .ind-row { display: grid; grid-template-columns: minmax(0, 1fr) 130px 36px; gap: 8px; margin-bottom: 8px; }
+.ind-editor .ind-head { display: grid; grid-template-columns: minmax(0, 1fr) 130px 36px; gap: 8px; font-size: 12px; color: var(--ink-3); font-weight: 600; margin-bottom: 6px; }
+.add-card { display: grid; place-items: center; min-height: 260px; border: 2px dashed var(--border-strong); border-radius: var(--radius); background: none; color: var(--ink-2); cursor: pointer; font-weight: 600; gap: 6px; }
+.add-card:hover { border-color: var(--brand); color: var(--brand-text); background: var(--brand-soft); }
+.add-card .icon { width: 28px; height: 28px; }
+@media (max-width: 720px) { .program-grid { grid-template-columns: 1fr; } .program-card .pc-stats { grid-template-columns: repeat(2, 1fr); } }

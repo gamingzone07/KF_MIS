@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard · Karunodaya CRM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=Montserrat:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="../../assets/css/common.css?v=12">
+  <link rel="stylesheet" href="dashboard.css?v=12">
+</head>
+<body>
+  <main class="content">
+    <div class="page-head">
+      <div>
+        <h1 id="greeting">Dashboard</h1>
+        <p class="sub" id="greeting-sub">Program performance across FY 2026-27.</p>
+      </div>
+      <div class="page-actions" id="page-actions"></div>
+    </div>
+
+    <div class="card filters-bar" id="filters">
+      <label for="f-program">Program</label>
+      <select class="select" id="f-program"></select>
+      <span id="f-range"></span>
+      <label for="f-block">Block</label>
+      <select class="select" id="f-block"></select>
+      <span class="grow"></span>
+      <button class="btn btn-ghost btn-sm" id="f-reset">Reset filters</button>
+    </div>
+
+    <div class="kpis" id="kpis"></div>
+
+    <div class="grid grid-12 dash-row">
+      <div class="span-8" id="c-trend"></div>
+      <div class="span-4" id="c-status"></div>
+    </div>
+    <div class="grid grid-12 dash-row">
+      <div class="span-6" id="c-indicators"></div>
+      <div class="span-6" id="c-facilitators"></div>
+    </div>
+    <div class="grid grid-12 dash-row">
+      <div class="card span-8">
+        <div class="card-head"><div><h2>Location summary</h2><div class="sub">Beneficiaries, dropouts and activity by school / centre</div></div></div>
+        <div id="loc-table" style="margin-top:8px"></div>
+      </div>
+      <div class="card span-4" id="attention"></div>
+    </div>
+    <div class="card dash-row" id="recent"></div>
+  </main>
+
+  <script src="../../assets/js/seed.js?v=12"></script>
+  <script src="../../assets/js/core.js?v=12"></script>
+  <script src="../../assets/js/ui.js?v=12"></script>
+  <script src="../../assets/js/export.js?v=12"></script>
+  <script src="../../assets/js/layout.js?v=12"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="../../assets/js/charts.js?v=12"></script>
+  <script src="dashboard.js?v=12"></script>
+</body>
+</html>

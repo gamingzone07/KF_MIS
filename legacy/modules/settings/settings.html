@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settings · Karunodaya CRM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=Montserrat:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="../../assets/css/common.css?v=12">
+  <link rel="stylesheet" href="settings.css?v=12">
+</head>
+<body>
+  <main class="content">
+    <div class="page-head">
+      <div>
+        <h1>Settings</h1>
+        <p class="sub">Organisation profile, dropdown master lists, preferences and data backup.</p>
+      </div>
+    </div>
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="org" role="tab">Organisation</button>
+      <button class="tab" data-tab="masters" role="tab">Master lists</button>
+      <button class="tab" data-tab="prefs" role="tab">Preferences</button>
+      <button class="tab" data-tab="data" role="tab">Data &amp; backup</button>
+    </div>
+    <section data-panel="org" class="card settings-card" id="org"></section>
+    <section data-panel="masters" class="hidden" id="masters"></section>
+    <section data-panel="prefs" class="card settings-card hidden" id="prefs"></section>
+    <section data-panel="data" class="hidden" id="data"></section>
+  </main>
+
+  <script src="../../assets/js/seed.js?v=12"></script>
+  <script src="../../assets/js/core.js?v=12"></script>
+  <script src="../../assets/js/ui.js?v=12"></script>
+  <script src="../../assets/js/export.js?v=12"></script>
+  <script src="../../assets/js/layout.js?v=12"></script>
+  <script src="settings.js?v=12"></script>
+</body>
+</html>

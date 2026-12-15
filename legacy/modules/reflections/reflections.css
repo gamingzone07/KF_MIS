@@ -1,0 +1,10 @@
+/* Session reflections — condition matrix + voices from the field */
+.cond-grid { display: grid; grid-template-columns: 120px repeat(4, minmax(0, 1fr)); gap: 4px; font-size: 12.5px; align-items: center; }
+.cond-grid .h { color: var(--ink-3); font-weight: 600; text-align: center; }
+.cond-grid .rl { color: var(--ink-2); font-weight: 560; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cond-grid .c { height: 34px; border-radius: 6px; display: grid; place-items: center; font-variant-numeric: tabular-nums; font-weight: 600; }
+.voices { display: flex; flex-direction: column; gap: 10px; max-height: 250px; overflow-y: auto; }
+.voice { font-size: 13px; }
+.voice .quote { margin-bottom: 4px; }
+.voice small { color: var(--ink-3); }
+.snippet { max-width: 340px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ink-2); }
